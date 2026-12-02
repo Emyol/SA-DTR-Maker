@@ -41,7 +41,7 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 ## 9. Environment and how to run
 - Run web app: `python run_web.py`
 - CLI: `python dtr_generator.py` (see README)
-- Deploy: Vercel Python runtime via `api/index.py` + `vercel.json`
+- Deploy: `vercel --prod` (Vercel Flask preset auto-detects `api/index.py` and routes every path to it). Keep `vercel.json` free of rewrites: a rewrite to `/api/index` makes Flask see that path and 404 every page (broke the site until 2026-12-02).
 - Gotchas: Term/School Year/Supervisor header lines are overwritten at generation time from `dtr/defaults.py`; signature-block names are static text in `EMPTY_DTR.docx`. Change both places together.
 - Required env vars: none.
 
@@ -63,7 +63,8 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 
 ### 2026-12-02: Claude Code
 - Did: corrected supervisor/Checked by to "Ma. Fatima C. Dela Cruz" (template + `dtr/defaults.py`), SA Facilitator to "Mary Judea P. Diente"; Director and Senior Director already matched. Redeployed to Vercel production.
-- Verified: Flask test-client generation from `SAMPLE DTR.xlsx`; live site checked after deploy.
+- Also fixed: live site was 404ing on every route (Flask preset + old `/api/index` rewrite); emptied `vercel.json`.
+- Verified: Flask test-client generation from `SAMPLE DTR.xlsx`; live https://sa-dtr-maker.vercel.app/ home, CSS and `/generate` return 200 with the new names.
 - Next session should: nothing pending.
 
 ---
