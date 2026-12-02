@@ -3,8 +3,8 @@
 > The project's working memory. Read this first at the start of every session; update it at the end of every meaningful unit of work and before the session ends.
 > Keep it **true and short**: rewrite stale sections instead of appending to them. History goes in the Session Log, not in the sections above it.
 
-**Last updated:** 2026-11-27 (UTC+8): by Claude Code
-**Branch:** `main` · **Last commit:** see `git log` (template update pushed 2026-11-27)
+**Last updated:** 2026-12-02 (UTC+8): by Claude Code
+**Branch:** `main` · **Last commit:** see `git log` (signatory names corrected 2026-12-02)
 **Overall status:** 🟢 on track
 
 ---
@@ -15,21 +15,20 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 ## 2. Current milestone
 - **Milestone:** 1st term 2026-2027 template refresh
 - **Definition of done:** template + defaults updated; live site (https://sa-dtr-maker.vercel.app/) redeployed with them
-- **Progress:** template + defaults updated, verified, and pushed to main; live redeploy pending
+- **Progress:** signatory names corrected 2026-12-02 (Supervisor/Checked by: Ma. Fatima C. Dela Cruz; Director: Engr. Michelle O. Navales; SA Facilitator: Mary Judea P. Diente; Senior Director: Engr. Kennedy P. Limbo); redeployed to Vercel production
 
 ## 3. What works (verified)
-- Upload `SAMPLE DTR.xlsx` → `/generate` returns a docx with 1st / 2026-2027 / Ms. Maria Fatima Dela Cruz headers and the new signatories in all 18 forms: verified 2026-11-27 via Flask test client + Word PDF export.
-- Live site matched commit `668957b` byte-for-byte (homepage, CSS, generated docx): verified 2026-11-27.
+- Upload `SAMPLE DTR.xlsx` → `/generate` returns a docx with Supervisor/Checked by "Ma. Fatima C. Dela Cruz", Director "Engr. Michelle O. Navales", SA Facilitator "Mary Judea P. Diente", Senior Director "Engr. Kennedy P. Limbo" in every form: verified 2026-12-02 via Flask test client.
 
 ## 4. In progress
-- Live redeploy of https://sa-dtr-maker.vercel.app/: waiting on the Vercel project owner (or Git auto-deploy).
+- Nothing.
 
 ## 5. Next up (prioritised)
-1. Redeploy https://sa-dtr-maker.vercel.app/ after the change is pushed.
+1. Nothing queued.
 
 ## 6. Blockers and open questions
-- The Vercel project behind sa-dtr-maker.vercel.app is not on the owner's "Emyel's projects" team; likely hosted by collaborator Romeo-04. Redeploys depend on that account.
-- User typed "Enr. Kennedy P. Limbo" for the Senior Director; applied as "Engr." (matches his prior title in the template). Confirm.
+- The Vercel project behind sa-dtr-maker.vercel.app lives on Romeo-04's team (`romeo-04s-projects/sa-dtr-maker`); redeploy with `vercel --prod` from that account.
+- 2026-12-02: names applied exactly as the user gave them, so the "Ms." prefix was dropped from the supervisor and SA facilitator lines.
 
 ## 7. Key decisions
 | Date | Decision | Why | Alternatives rejected |
@@ -37,7 +36,7 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 | 2026-11-27 | Edit `EMPTY_DTR.docx` by swapping `<w:t>` run text in `word/document.xml` only | Keeps all formatting/layout | Re-saving in Word: risks layout drift |
 
 ## 8. Known issues and tech debt
-- SA Facilitator line still reads "Ms. Ma. Fatima Dela Cruz" (not requested to change): severity: low.
+- None tracked.
 
 ## 9. Environment and how to run
 - Run web app: `python run_web.py`
@@ -61,6 +60,11 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 - Verified: Flask test-client generation + Word PDF render of template.
 - Left open: live redeploy; confirm "Engr." for Kennedy P. Limbo.
 - Next session should: check whether the live site has been redeployed.
+
+### 2026-12-02: Claude Code
+- Did: corrected supervisor/Checked by to "Ma. Fatima C. Dela Cruz" (template + `dtr/defaults.py`), SA Facilitator to "Mary Judea P. Diente"; Director and Senior Director already matched. Redeployed to Vercel production.
+- Verified: Flask test-client generation from `SAMPLE DTR.xlsx`; live site checked after deploy.
+- Next session should: nothing pending.
 
 ---
 

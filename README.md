@@ -391,7 +391,7 @@ DEFAULTS = {
     "term": "1st",
     "school_year": "2026-2027",
     "office": "iCARE",
-    "supervisor": "Ms. Maria Fatima Dela Cruz",
+    "supervisor": "Ma. Fatima C. Dela Cruz",
 }
 
 ASSIGNED_LABELS = {
