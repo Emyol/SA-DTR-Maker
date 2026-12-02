@@ -44,6 +44,7 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 - Deploy: `vercel --prod` (Vercel Flask preset auto-detects `api/index.py` and routes every path to it). Keep `vercel.json` free of rewrites: a rewrite to `/api/index` makes Flask see that path and 404 every page (broke the site until 2026-12-02).
 - Gotchas: Term/School Year/Supervisor header lines are overwritten at generation time from `dtr/defaults.py`; signature-block names are static text in `EMPTY_DTR.docx`. Change both places together.
 - Required env vars: none.
+- Vercel Web Analytics: `<script src="/_vercel/insights/script.js">` in `webapp/templates/base.html` (all pages). Enabled in the Vercel dashboard; the script 404s locally, which is expected.
 
 ## 10. Architecture snapshot
 - `dtr/engine.py`: parses xlsx/pasted input, groups into Mon–Sat weeks, fills the docx.
@@ -66,6 +67,10 @@ DTR Helper: turns a spreadsheet (or pasted table) of student-assistant time logs
 - Also fixed: live site was 404ing on every route (Flask preset + old `/api/index` rewrite); emptied `vercel.json`.
 - Verified: Flask test-client generation from `SAMPLE DTR.xlsx`; live https://sa-dtr-maker.vercel.app/ home, CSS and `/generate` return 200 with the new names.
 - Next session should: nothing pending.
+
+### 2026-12-02: Claude Code (analytics)
+- Did: added Vercel Web Analytics script to `base.html`; redeployed.
+- Verified: live homepage 200 and includes the tag; `/_vercel/insights/script.js` returns 200 JavaScript.
 
 ---
 
